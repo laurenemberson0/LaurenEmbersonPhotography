@@ -56,7 +56,9 @@ const WEDDINGS = [
   "images/weddings/Weddings-40.jpg",
   "images/weddings/Weddings-41.jpg",
   "images/weddings/Weddings-42.jpg",
-  "images/weddings/Weddings-43.jpg"
+  "images/weddings/Weddings-43.jpg",
+  "images/weddings/Weddings-44.jpg",
+  "images/weddings/Weddings-45.jpg"
 ];
 
 /* ----------------------------------------------------------------------------
