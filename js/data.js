@@ -77,6 +77,13 @@ const PORTRAITS = [
    like the WEDDINGS list above (e.g. "images/families/yourphoto.jpg",).
 ---------------------------------------------------------------------------- */
 const FAMILIES = [
+  "images/families/Family-1.jpg",
+  "images/families/Family-2.jpg",
+  "images/families/Family-3.jpg",
+  "images/families/Family-4.jpg",
+  "images/families/Family-5.jpg",
+  "images/families/Family-6.jpg",
+  "images/families/Family-7.jpg"
 ];
 
 /* ----------------------------------------------------------------------------
