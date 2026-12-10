@@ -21,20 +21,44 @@ function shuffled(list) {
   return a;
 }
 
-/* Fill a gallery container with framed images from a list. */
+/* Fill a gallery container with framed images from a list.
+   The gallery stays hidden (opacity 0 via CSS) until every image has finished
+   loading, then it's revealed in one fade — so the photos are simply there,
+   already laid out, instead of popping in and reshuffling as they load. */
 function buildGallery(id, list) {
   const el = document.getElementById(id);
   if (!el || !Array.isArray(list)) return;
-  shuffled(list).forEach(function (src) {
-    const img = document.createElement("img");
-    img.src = src;
-    img.alt = "";
-    img.loading = "lazy";
-    el.appendChild(img);
+
+  const srcs = shuffled(list);
+
+  let revealed = false;
+  function reveal() {
+    if (revealed) return;
+    revealed = true;
+    el.classList.add("is-ready");
+  }
+
+  if (srcs.length === 0) { reveal(); return; }
+
+  const loads = srcs.map(function (src) {
+    return new Promise(function (resolve) {
+      const img = document.createElement("img");
+      img.alt = "";
+      img.decoding = "async";
+      img.addEventListener("load", resolve);
+      img.addEventListener("error", resolve);  // a bad file shouldn't hang the page
+      img.src = src;                            // eager load (no lazy), so we can preload
+      el.appendChild(img);
+    });
   });
+
+  Promise.all(loads).then(reveal);
+  setTimeout(reveal, 10000);  // safety net: never stay hidden too long
 }
 buildGallery("gallery-weddings", typeof WEDDINGS !== "undefined" ? WEDDINGS : []);
 buildGallery("gallery-portraits", typeof PORTRAITS !== "undefined" ? PORTRAITS : []);
+buildGallery("gallery-families", typeof FAMILIES !== "undefined" ? FAMILIES : []);
+buildGallery("gallery-miscellaneous", typeof MISCELLANEOUS !== "undefined" ? MISCELLANEOUS : []);
 
 /* Profile page. */
 (function buildProfile() {

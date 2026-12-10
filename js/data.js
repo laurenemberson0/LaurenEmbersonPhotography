@@ -73,6 +73,19 @@ const PORTRAITS = [
 ];
 
 /* ----------------------------------------------------------------------------
+   FAMILIES gallery. Put files in images/families/ and list them here, exactly
+   like the WEDDINGS list above (e.g. "images/families/yourphoto.jpg",).
+---------------------------------------------------------------------------- */
+const FAMILIES = [
+];
+
+/* ----------------------------------------------------------------------------
+   MISCELLANEOUS gallery. Put files in images/miscellaneous/ and list them here.
+---------------------------------------------------------------------------- */
+const MISCELLANEOUS = [
+];
+
+/* ----------------------------------------------------------------------------
    PROFILE page.
      photo      -> your portrait (put the file in images/profile/)
      bio        -> your description (write freely between the back-ticks)
