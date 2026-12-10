@@ -93,9 +93,24 @@ const FAMILIES = [
 const MISCELLANEOUS = [
   "images/miscellaneous/Barcelona-1.jpg",
   "images/miscellaneous/Barcelona-2.jpg",
+  "images/miscellaneous/Barcelona-3.jpg",
+  "images/miscellaneous/Barcelona-4.jpg",
+  "images/miscellaneous/Barcelona-5.jpg",
+  "images/miscellaneous/Paris-1.jpg",
+  "images/miscellaneous/Paris-2.jpg",
+  "images/miscellaneous/Paris-3.jpg",
+  "images/miscellaneous/Paris-4.jpg",
   "images/miscellaneous/Switzerland-17.jpg",
   "images/miscellaneous/Switzerland-27.jpg",
-  "images/miscellaneous/Switzerland-34.jpg"
+  "images/miscellaneous/Switzerland-34.jpg",
+  "images/miscellaneous/Switzerland-36.jpg",
+  "images/miscellaneous/Switzerland-37.jpg",
+  "images/miscellaneous/Switzerland-45.jpg",
+  "images/miscellaneous/Switzerland-56.jpg",
+  "images/miscellaneous/Switzerland-59.jpg",
+  "images/miscellaneous/Switzerland-67.jpg",
+  "images/miscellaneous/Switzerland-68.jpg",
+  "images/miscellaneous/Switzerland-71.jpg"
 ];
 
 /* ----------------------------------------------------------------------------
