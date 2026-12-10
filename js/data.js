@@ -91,6 +91,11 @@ const FAMILIES = [
    MISCELLANEOUS gallery. Put files in images/miscellaneous/ and list them here.
 ---------------------------------------------------------------------------- */
 const MISCELLANEOUS = [
+  "images/miscellaneous/Barcelona-1.jpg",
+  "images/miscellaneous/Barcelona-2.jpg",
+  "images/miscellaneous/Switzerland-17.jpg",
+  "images/miscellaneous/Switzerland-27.jpg",
+  "images/miscellaneous/Switzerland-34.jpg"
 ];
 
 /* ----------------------------------------------------------------------------
