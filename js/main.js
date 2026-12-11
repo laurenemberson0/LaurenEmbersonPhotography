@@ -10,6 +10,54 @@
   });
 })();
 
+/* Mobile navigation: a hamburger button in the top bar that opens a full-screen
+   overlay (fading in over the photos) showing just the menu of links. Built
+   here so every page gets it; it's hidden by CSS on larger screens. */
+(function buildMobileMenu() {
+  const nav = document.querySelector(".nav");
+  if (!nav) return;
+
+  const toggle = document.createElement("button");
+  toggle.className = "nav__toggle";
+  toggle.type = "button";
+  toggle.setAttribute("aria-label", "Open menu");
+  toggle.setAttribute("aria-expanded", "false");
+  toggle.innerHTML =
+    '<span class="nav__toggle-bar"></span><span class="nav__toggle-bar"></span>';
+  nav.appendChild(toggle);
+
+  const overlay = document.createElement("div");
+  overlay.className = "mobile-menu";
+  const links = document.createElement("nav");
+  links.className = "mobile-menu__links";
+  document.querySelectorAll(".nav__center a, .nav__right a").forEach(function (a) {
+    const link = document.createElement("a");
+    link.href = a.getAttribute("href");
+    link.textContent = a.textContent;
+    links.appendChild(link);
+  });
+  overlay.appendChild(links);
+  document.body.appendChild(overlay);
+
+  function setOpen(open) {
+    document.body.classList.toggle("menu-open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  }
+  toggle.addEventListener("click", function () {
+    setOpen(!document.body.classList.contains("menu-open"));
+  });
+  overlay.addEventListener("click", function (e) {
+    if (e.target === overlay) setOpen(false);   // tap the backdrop to close
+  });
+  links.querySelectorAll("a").forEach(function (a) {
+    a.addEventListener("click", function () { setOpen(false); });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") setOpen(false);
+  });
+})();
+
 /* Return a new, randomly shuffled copy of a list (Fisher–Yates).
    Used so the galleries appear in a fresh order on every page load. */
 function shuffled(list) {
